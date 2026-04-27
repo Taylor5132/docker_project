@@ -1,0 +1,675 @@
+/* ================================================================
+   Analysis.css  —  배급 전략 분석 페이지  (MovieReport 라이트 테마)
+   ================================================================ */
+
+/* ── 페이지 전체 ──────────────────────────────────────────────── */
+.analysis-page {
+  min-height: 100vh;
+  padding: 40px;
+  background: #F1F1F1;
+  color: #333333;
+  font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+}
+
+/* ── 헤더 ────────────────────────────────────────────────────── */
+.analysis-header-wrap {
+  margin-bottom: 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+.analysis-badge-tag {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #0060F7;
+  background: rgba(0, 96, 247, 0.08);
+  border: 1px solid rgba(0, 96, 247, 0.25);
+  padding: 3px 10px;
+  border-radius: 20px;
+  margin-bottom: 10px;
+}
+.analysis-title {
+  font-size: 30px;
+  font-weight: 800;
+  color: #000000;
+  margin: 0 0 8px;
+  letter-spacing: -0.8px;
+}
+.analysis-subtitle {
+  font-size: 13px;
+  color: #555555;
+  margin: 0;
+  line-height: 1.5;
+}
+.analysis-genre-inline {
+  color: #555555;
+}
+.analysis-genre-name {
+  color: #0060F7;
+  font-weight: 700;
+}
+
+/* ── 시나리오 플로우 배너 ────────────────────────────────────── */
+.flow-banner {
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 12px;
+  padding: 16px 24px;
+  margin-bottom: 32px;
+  overflow-x: auto;
+  gap: 0;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+.flow-step {
+  flex: 1;
+  min-width: 120px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: center;
+  padding: 10px 12px;
+  border-radius: 8px;
+  transition: background 0.2s;
+}
+.flow-step:hover:not(.flow-step-disabled) {
+  background: rgba(0, 96, 247, 0.05);
+}
+.flow-step-active {
+  background: rgba(0, 96, 247, 0.08) !important;
+}
+.flow-step-disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+.flow-step-num {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #0060F7;
+  margin-bottom: 4px;
+}
+.flow-step-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #333333;
+  margin-bottom: 2px;
+}
+.flow-step-active .flow-step-label { color: #0060F7; }
+.flow-step-desc {
+  font-size: 11px;
+  color: #222222;
+}
+.flow-step-active .flow-step-desc { color: #0060F7; opacity: 0.7; }
+.flow-arrow {
+  font-size: 11px;
+  color: #cccccc;
+  padding: 0 4px;
+  flex-shrink: 0;
+}
+.flow-arrow-active { color: #444444; }
+
+/* ── 장르 선택 섹션 ─────────────────────────────────────────── */
+.genre-select-section { margin-bottom: 36px; }
+.genre-select-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #222222;
+  margin: 0 0 14px;
+  text-align: center;
+}
+.genre-select-grid {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 8px;
+}
+@media (max-width: 900px) {
+  .genre-select-grid { grid-template-columns: repeat(5, 1fr); }
+}
+.genre-select-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+  padding: 10px 6px 9px;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: #222222;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+}
+.genre-select-card:hover {
+  background: #f7f9ff;
+  border-color: rgba(0, 96, 247, 0.3);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+.genre-card-active {
+  background: #f0f5ff !important;
+}
+.genre-card-icon { font-size: 18px; line-height: 1; }
+.genre-card-name {
+  font-size: 11px;
+  font-weight: 600;
+  color: #333333;
+}
+.genre-card-active .genre-card-name { color: #0060F7; }
+.genre-card-active-dot {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+/* ── 로딩 ────────────────────────────────────────────────────── */
+.analysis-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 80px 0;
+  gap: 12px;
+}
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba(0, 96, 247, 0.15);
+  border-top-color: #0060F7;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.loading-text { font-size: 16px; color: #0060F7; margin: 0; }
+.loading-sub  { font-size: 12px; color: #222222; margin: 0; }
+
+/* ── 에러 ────────────────────────────────────────────────────── */
+.analysis-error {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(248, 113, 113, 0.08);
+  border: 1px solid rgba(248, 113, 113, 0.3);
+  color: #dc2626;
+  border-radius: 10px;
+  padding: 14px 20px;
+  font-size: 14px;
+}
+
+/* ── 빈 상태 ─────────────────────────────────────────────────── */
+.analysis-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 80px 0;
+  text-align: center;
+  gap: 12px;
+}
+.empty-icon { font-size: 48px; }
+.empty-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #222222;
+  margin: 0;
+}
+.empty-desc {
+  font-size: 13px;
+  color: #444444;
+  line-height: 1.8;
+  margin: 0;
+}
+
+/* ── 분석 섹션들 ─────────────────────────────────────────────── */
+.analysis-sections { display: flex; flex-direction: column; gap: 24px; }
+
+/* ── 공통 섹션 카드 ──────────────────────────────────────────── */
+.analysis-section {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 16px;
+  padding: 28px 32px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+}
+
+/* ── 섹션 헤더 ───────────────────────────────────────────────── */
+.section-header { margin-bottom: 24px; }
+.section-badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: #0060F7;
+  background: rgba(0, 96, 247, 0.08);
+  border: 1px solid rgba(0, 96, 247, 0.2);
+  padding: 3px 10px;
+  border-radius: 20px;
+  margin-bottom: 8px;
+}
+.section-title {
+  font-size: 22px;
+  font-weight: 800;
+  color: #000000;
+  margin: 0 0 6px;
+  letter-spacing: -0.5px;
+}
+.section-desc {
+  font-size: 14px;
+  color: #222222;
+  margin: 0;
+}
+.section-desc strong { color: #0060F7; }
+
+/* ── KPI 카드 그리드 ─────────────────────────────────────────── */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 24px;
+}
+.kpi-grid-3 { grid-template-columns: repeat(3, 1fr); }
+
+.kpi-card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 18px 20px;
+  border: 1px solid rgba(0, 0, 0, 0.1) !important;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  box-shadow: none !important;
+}
+.kpi-blue   { background: #f0f5ff !important; border-color: rgba(0, 96, 247, 0.2) !important; }
+.kpi-green  { background: #f0faf3 !important; border-color: rgba(74, 222, 128, 0.3) !important; }
+.kpi-purple { background: #f8f0ff !important; border-color: rgba(139, 92, 246, 0.2) !important; }
+.kpi-orange { background: #fff8f0 !important; border-color: rgba(251, 146, 60, 0.3) !important; }
+.kpi-red    { background: #fff0f0 !important; border-color: rgba(248, 113, 113, 0.3) !important; }
+
+.kpi-icon  { font-size: 18px; margin-bottom: 2px; }
+.kpi-label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  color: #222222;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.kpi-label-icon { font-size: 14px; }
+.kpi-value { font-size: 32px; font-weight: 800; color: #000000; letter-spacing: -1px; margin-bottom: 4px; }
+.kpi-sub   { font-size: 12px; color: #333333; }
+
+/* ── 장르 탭 ─────────────────────────────────────────────────── */
+.genre-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.genre-tab {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 20px;
+  padding: 6px 14px;
+  font-size: 12px;
+  color: #222222;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.genre-tab:hover { background: #f5f5f5; color: #333333; border-color: rgba(0, 0, 0, 0.2); }
+.genre-tab.active { color: #0060F7; background: #f0f5ff; border-color: rgba(0, 96, 247, 0.3); border-width: 1.5px; }
+.genre-tab-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+/* ── 장르 요약 바 ─────────────────────────────────────────────── */
+.genre-summary-bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #f9f9f9;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 10px;
+  padding: 10px 18px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+.gsb-item { font-size: 12px; color: #222222; }
+.gsb-item strong { color: #0060F7; font-weight: 600; }
+.gsb-divider { width: 1px; height: 14px; background: rgba(0, 0, 0, 0.1); flex-shrink: 0; }
+
+/* ── 차트 컨테이너 ───────────────────────────────────────────── */
+.chart-container {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 12px;
+  padding: 18px 20px;
+}
+.chart-label {
+  font-size: 15px;
+  font-weight: 700;
+  color: #111111;
+  margin: 0 0 16px;
+}
+
+/* ── 차트 레이아웃 ───────────────────────────────────────────── */
+.chart-dual-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+.chart-triple-grid {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 14px;
+}
+
+/* ── 차트 범례 ───────────────────────────────────────────────── */
+.chart-legend-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+}
+.legend-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.legend-text { font-size: 11px; color: #222222; }
+
+/* ── 테이블 ──────────────────────────────────────────────────── */
+.genre-rank-table { margin-top: 14px; }
+.rank-table-scroll { overflow-x: auto; }
+.rank-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.rank-table thead tr { border-bottom: 2px solid rgba(0, 0, 0, 0.12); }
+.rank-table th {
+  text-align: left;
+  padding: 12px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #111111;
+  white-space: nowrap;
+  border-right: 1px solid rgba(0, 0, 0, 0.06);
+}
+.rank-table th:last-child { border-right: none; }
+.rank-table td {
+  padding: 12px 14px;
+  font-size: 13px;
+  color: #333333;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  border-right: 1px solid rgba(0, 0, 0, 0.06);
+  white-space: nowrap;
+}
+.rank-table td:last-child { border-right: none; }
+.rank-table tbody tr:hover { background: #f5f7fc; }
+.rank-table tbody tr:nth-child(even) { background: #fafafa; }
+.row-active { background: #eef3ff !important; }
+.row-active td { color: #0044cc; font-weight: 600; }
+
+.rank-badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 10px;
+  color: #fff;
+}
+.genre-name-cell { font-weight: 600; color: #000000; }
+.positive { color: #16a34a; font-weight: 600; }
+.negative { color: #dc2626; font-weight: 600; }
+
+/* ── 정보 배너 ───────────────────────────────────────────────── */
+.info-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(0, 96, 247, 0.05);
+  border: 1px solid rgba(0, 96, 247, 0.15);
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-size: 13px;
+  color: #0060F7;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+.info-banner strong { color: #000000; }
+.sig-badge {
+  font-size: 10px;
+  font-weight: 700;
+  background: rgba(22, 163, 74, 0.1);
+  color: #16a34a;
+  border: 1px solid rgba(22, 163, 74, 0.25);
+  padding: 2px 9px;
+  border-radius: 20px;
+}
+
+/* ── 전략 카드 ───────────────────────────────────────────────── */
+.strategy-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-top: 14px;
+}
+.strategy-card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 18px;
+  border: 1px solid rgba(0, 0, 0, 0.1) !important;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: none !important;
+}
+.strategy-maintain { background: #f0faf3 !important; border-color: rgba(74, 222, 128, 0.3) !important; }
+.strategy-gradual  { background: #fffbf0 !important; border-color: rgba(251, 191, 36, 0.3) !important; }
+.strategy-early    { background: #fff0f0 !important; border-color: rgba(248, 113, 113, 0.3) !important; }
+
+.strategy-card-header { display: flex; align-items: center; gap: 8px; }
+.strategy-icon  { font-size: 16px; }
+.strategy-type  { font-size: 14px; font-weight: 700; color: #000000; }
+.strategy-condition { font-size: 12px; color: #333333; font-weight: 500; }
+.strategy-action    { font-size: 12px; color: #222222; line-height: 1.6; }
+.strategy-ott       { font-size: 11px; color: #222222; }
+
+/* ── 배지 ────────────────────────────────────────────────────── */
+.strategy-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 20px;
+}
+.badge-green  { background: rgba(22, 163, 74, 0.1);  color: #16a34a; border: 1px solid rgba(22, 163, 74, 0.25); }
+.badge-yellow { background: rgba(245, 158, 11, 0.1); color: #d97706; border: 1px solid rgba(245, 158, 11, 0.25); }
+.badge-red    { background: rgba(220, 38, 38, 0.1);  color: #dc2626; border: 1px solid rgba(220, 38, 38, 0.25); }
+
+/* ── TOP3 배너 ───────────────────────────────────────────────── */
+.top3-banner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: rgba(0, 96, 247, 0.05);
+  border: 1px solid rgba(0, 96, 247, 0.15);
+  border-radius: 10px;
+  padding: 12px 18px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+.top3-label { font-size: 13px; font-weight: 600; color: #0060F7; }
+.top3-genres { display: flex; gap: 8px; flex-wrap: wrap; }
+.top3-genre-chip {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-size: 12px;
+  color: #222222;
+}
+.top3-active {
+  background: #f0f5ff !important;
+  border-color: rgba(0, 96, 247, 0.3) !important;
+  color: #0060F7 !important;
+}
+.top3-rank { font-weight: 700; color: #0060F7; }
+.top3-period { font-size: 11px; color: #444444; margin-left: auto; }
+
+/* ── 전략 요약 카드 (대) ──────────────────────────────────────── */
+.strategy-summary-card {
+  display: flex;
+  gap: 32px;
+  background: #ffffff;
+  border: 2px solid;
+  border-radius: 14px;
+  padding: 24px 28px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+.strategy-summary-left {
+  flex: 1;
+  min-width: 200px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.strategy-genre-label {
+  font-size: 11px;
+  color: #444444;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.strategy-type-large {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+.strategy-desc  { font-size: 13px; color: #222222; }
+.strategy-ott-info {
+  font-size: 12px;
+  color: #222222;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.ott-icon { font-size: 14px; }
+.strategy-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: #444444;
+  flex-wrap: wrap;
+}
+.meta-divider { color: rgba(0, 0, 0, 0.15); }
+
+.strategy-summary-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+.revenue-scenarios { display: flex; gap: 12px; }
+.revenue-scenario-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 80px;
+  background: #f9f9f9;
+  border-radius: 10px;
+  padding: 14px 12px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+.revenue-scenario-label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #222222;
+}
+.revenue-scenario-value {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+.optimistic .revenue-scenario-value  { color: #16a34a; }
+.optimistic .revenue-scenario-label  { color: #16a34a; }
+.base .revenue-scenario-value        { color: #0060F7; }
+.base .revenue-scenario-label        { color: #0060F7; }
+.conservative .revenue-scenario-value{ color: #222222; }
+.revenue-note { font-size: 10px; color: #444444; }
+
+.ott-cell { font-size: 11px; color: #222222; }
+
+/* ── 분석 기간 태그 ──────────────────────────────────────────── */
+.period-tag {
+  display: inline-block;
+  margin-left: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #222222;
+  background: #f5f5f5;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 20px;
+  padding: 2px 9px;
+  vertical-align: middle;
+}
+
+/* ── 트렌드 범례 ─────────────────────────────────────────────── */
+.trend-legend {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+/* ── 인사이트 박스 ───────────────────────────────────────────── */
+.insight-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  background: #f8faff;
+  border: 1px solid rgba(0, 96, 247, 0.15);
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-top: 16px;
+  font-size: 14px;
+  color: #444444;
+  line-height: 1.8;
+}
+.insight-icon { font-size: 18px; flex-shrink: 0; margin-top: 2px; }
+.insight-text strong { color: #0044cc; }
+
+/* ── 차트 라벨 서브텍스트 ────────────────────────────────────── */
+.chart-label-sub {
+  font-size: 11px;
+  font-weight: 400;
+  color: #222222;
+  margin-left: 6px;
+}
+
+/* ── 차트 데이터 없음 ────────────────────────────────────────── */
+.no-chart-data {
+  text-align: center;
+  color: #444444;
+  padding-top: 40px;
+  font-size: 13px;
+}
+
+/* ── 공통 유틸 ───────────────────────────────────────────────── */
+.loading-screen, .no-data {
+  text-align: center;
+  padding-top: 100px;
+  color: #222222;
+}

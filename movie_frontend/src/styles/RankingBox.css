@@ -1,0 +1,118 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@700&display=swap');
+
+/* 🌟 1. 아래에서 위로 부드럽게 나타나는 애니메이션 정의 */
+@keyframes fadeInFast {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ranking-full-bg {
+  width: 100vw;
+  background-color: #CDCDCD;
+  position: relative;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+  display: flex;
+  justify-content: center;
+  padding-top: 30px;
+}
+
+.ranking-full-bg.hot-box-style {
+  margin-top: 50px;
+  margin-bottom: -50px;
+  padding-bottom: 50px;
+}
+
+.ranking-container-inner {
+  width: 100%;
+  max-width: 1440px;
+  padding: 0 30px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.ranking-title {
+  font-family: 'Roboto', sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  color: #000000;
+  margin-bottom: 10px;
+  width: 100%;
+  text-align: left;
+}
+
+.ranking-scroll-wrapper {
+  position: relative;
+  width: 100%;
+  text-align: left;
+}
+
+.ranking-scroll-area {
+  display: flex;
+  height: 100%;
+  gap: 40px;
+  overflow-x: auto;
+  padding-top: 20px;
+}
+
+/* 스크롤바 디자인 */
+.ranking-scroll-area::-webkit-scrollbar {
+  height: 9px;
+}
+.ranking-scroll-area::-webkit-scrollbar-track {
+  background: #BDBDBD;
+  border-radius: 10px;
+}
+.ranking-scroll-area::-webkit-scrollbar-thumb {
+  background: #000000;
+  border-radius: 10px;
+}
+
+/* 🌟 2. 랭킹 아이템에 애니메이션 및 효과 추가 */
+.ranking-item {
+  flex: 0 0 auto;
+  /* ❌ 기존 width, max-width, height 싹 다 지우고 아래 2줄만 넣으세요! */
+  width: clamp(140px, 18vw, 210px); /* 🌟 최소 140px, 화면의 18%, 최대 210px 사이에서 자연스럽게 변함 */
+  aspect-ratio: 2 / 3;             /* 🌟 포스터 비율(2:3)을 강제로 유지해서 높이를 자동 계산함 */
+  
+  opacity: 0;
+  animation: fadeInFast 0.6s ease-out forwards;
+  transition: transform 0.3s ease;
+}
+/* 🌟 3. 마우스 올렸을 때 살짝 위로 이동 */
+.ranking-item:hover {
+  transform: translateY(-10px);
+}
+
+.ranking-gradient {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 25px;
+  width: 180px;
+  background: linear-gradient(to right, rgba(206, 206, 206, 0), rgba(206, 206, 206, 1));
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* 📱 모바일 반응형 */
+@media (max-width: 768px) {
+  .ranking-scroll-area { height: 350px; }
+  .ranking-item { 
+    max-width: 140px; 
+    height: 260px; 
+    /* 모바일에서는 애니메이션이 너무 크면 어지러우니 살짝 조정 가능 */
+  }
+  .ranking-title { font-size: 20px; }
+  .ranking-gradient { width: 100px; }
+}

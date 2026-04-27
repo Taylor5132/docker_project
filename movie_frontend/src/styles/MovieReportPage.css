@@ -1,0 +1,90 @@
+/* 기본 상태 유지 */
+.movieReportWrapper {
+  display: flex;
+  justify-content: center;
+  background-color: #F1F1F1;
+  min-height: 100vh;
+  padding: 40px;
+  transition: all 0.4s ease-in-out; 
+}
+
+.movieReportContainer {
+  width: 100%;
+  max-width: 1440px;
+  display: flex;
+  gap: 24px; /* 🌟 평소에는 포스터와 콘텐츠 사이 간격 30px */
+  transition: all 0.4s ease-in-out;
+}
+
+/* ────────────────────────────────────────────────────────── */
+/* 🌟 비교 모드 발동 시! */
+/* ────────────────────────────────────────────────────────── */
+.movieReportWrapper.is-comparing {
+  padding: 40px 20px; 
+}
+
+.movieReportWrapper.is-comparing .movieReportContainer {
+  max-width: 100%; 
+  gap: 24px; /* 🌟 1. 요청하신 대로 포스터와 본 영화 콘텐츠 사이 간격 24px로 축소! */
+}
+
+.movieReportLeft {
+  width:280px;
+  flex-shrink: 0;
+  position: sticky;
+  top: 40px;
+  height: fit-content;
+}
+
+.movieReportRight {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0; 
+}
+
+.compare-layout-grid {
+  display: flex;
+  gap: 24px;
+  width: 100%;
+}
+.original-content, .compared-content {
+  flex: 1;
+  min-width: 0;
+  transition: all 0.3s ease;
+}
+
+/* 로딩 박스 스타일 */
+.compare-loading-box { 
+  color: white; 
+  text-align: center; 
+  padding: 50px; 
+  background: #1e1e1e; 
+  border-radius: 16px; 
+  flex: 1; 
+}
+
+/* ────────────────────────────────────────────────────────── */
+/* 🌟 반응형 마법 (화면이 1024px 이하로 줄어들 때) - 포스터 100% 완벽 고정 */
+/* ────────────────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .movieReportContainer {
+    flex-direction: column !important;
+    width: 100% !important;
+  }
+
+  /* 부모(.movieReportLeft)는 물론, 그 안의 자식 컨테이너까지 무조건 100%로 찢어버림! */
+  .movieReportLeft,
+  .movieReportLeft > div {
+    width: 100% !important;
+    max-width: 100% !important;
+    position: relative !important;
+    top: 0 !important;
+    margin-bottom: 20px !important;
+  }
+
+  .compare-layout-grid {
+    flex-direction: column !important;
+  }
+}

@@ -1,0 +1,101 @@
+version: '3.8'
+
+services:
+
+  # ── Frontend + API Gateway ─────────────────────────────────────────────────
+  frontend:
+    build:
+      context: ./movie_frontend
+      dockerfile: Dockerfile
+    ports:
+      - "80:80"
+    depends_on:
+      - main
+      - searching
+      - analytics
+      - analysis
+    networks:
+      - movie_net
+    restart: unless-stopped
+
+  # ── Main service: movie listing / ranking / detail / similar ───────────────
+  main:
+    build:
+      context: ./movie_backend
+      dockerfile: Dockerfile.main
+    expose:
+      - "8001"
+    networks:
+      - movie_net
+    restart: unless-stopped
+
+  # ── Searching service: Elasticsearch full-text search ─────────────────────
+  searching:
+    build:
+      context: ./movie_backend
+      dockerfile: Dockerfile.searching
+    expose:
+      - "8002"
+    networks:
+      - movie_net
+    restart: unless-stopped
+
+  # ── Analytics service: box office curves / comparable films ───────────────
+  analytics:
+    build:
+      context: ./movie_backend
+      dockerfile: Dockerfile.analytics
+    expose:
+      - "8003"
+    networks:
+      - movie_net
+    restart: unless-stopped
+
+  # ── Analysis service: genre trends / release timing / screen strategy ──────
+  analysis:
+    build:
+      context: ./movie_backend
+      dockerfile: Dockerfile.analysis
+    expose:
+      - "8004"
+    networks:
+      - movie_net
+    restart: unless-stopped
+
+  # ── MariaDB ────────────────────────────────────────────────────────────────
+  mariadb:
+    image: mariadb:10.11
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: movie_db
+      MYSQL_USER: myself
+      MYSQL_PASSWORD: "pass123#"
+    volumes:
+      - mariadb_data:/var/lib/mysql
+      - ./init/movie_db_dump.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - movie_net
+    restart: unless-stopped
+
+  # ── Elasticsearch ──────────────────────────────────────────────────────────
+  elasticsearch:
+    build:
+      context: .
+      dockerfile: Dockerfile.elasticsearch
+    environment:
+      - discovery.type=single-node
+      - ES_JAVA_OPTS=-Xms512m -Xmx512m
+      - xpack.security.enabled=false
+    volumes:
+      - es_data:/usr/share/elasticsearch/data
+    networks:
+      - movie_net
+    restart: unless-stopped
+
+volumes:
+  mariadb_data:
+  es_data:
+
+networks:
+  movie_net:
+    driver: bridge

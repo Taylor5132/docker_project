@@ -1,0 +1,41 @@
+/* src/pages/MainPage.css */
+.main-container {
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  background-color: #ffffff;
+  min-height: 100vh;
+  color: white;
+}
+
+.main-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+
+.movie-grid {
+  width: 100%;
+  max-width: 1640px;
+  padding-top: 50px;
+  padding: 0 50px;
+  margin: 50px auto 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 25px;
+
+}
+
+.not-found-msg {
+  text-align: center;
+  margin: 20px;
+}
+
+@media (max-width: 768px) {
+  .movie-grid { 
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 15px;
+  padding: 0 15px;
+  width: 100%;
+  }
+}

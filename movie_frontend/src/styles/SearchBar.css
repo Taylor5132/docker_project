@@ -1,0 +1,30 @@
+/* src/components/SearchBar.css */
+
+
+
+.search-header {
+  width: 100%;
+  padding: 0 20px;
+  justify-content: center;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+
+.search-input {
+  padding: 15px;
+  width: 100%;
+  max-width: 800px;
+  border-radius: 25px;
+  border: none;
+  background-color: #fff;
+  color: black;
+  outline: none;
+  transition: background-color 0.2s;
+  height: 45px;
+}
+
+
+@media (max-width: 768px) {
+  .search-input {height: 35px; }
+}

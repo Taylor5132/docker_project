@@ -1,0 +1,75 @@
+/* src/styles/Footer.css */
+
+.footer-full-bg {
+  width: 100%;
+  background-color: #000;
+  padding: 30px 0;
+  display: flex;
+  justify-content: center;
+  position: relative;
+  box-sizing: border-box;
+  position: relative;
+  bottom: 0;
+}
+
+.footer-container-inner {
+  width: 92%;
+  max-width: 1440px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; /* 🌟 로고와 텍스트 전체를 왼쪽으로 정렬 */
+  gap: 15px;
+  padding: 0 30px;
+  box-sizing: border-box;
+}
+
+.footer-logo-img {
+  height: 40px;
+  width: auto;
+  display: block;
+}
+
+.footer-info-area {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; /* 🌟 텍스트 줄들을 왼쪽으로 정렬 */
+}
+
+.footer-info-line {
+  font-size: 12px;
+  color: #fff;
+  margin: 0;
+  letter-spacing: -0.02em;
+  font-weight: 400;
+  text-align: left; /* 🌟 글씨 자체도 왼쪽 정렬 */
+}
+
+.footer-copyright {
+  font-size: 12px;
+  color: #fff;
+  font-weight: 400;
+  text-align: left; /* 🌟 저작권 문구도 왼쪽 정렬 */
+}
+
+/* 📱 모바일/태블릿 반응형 */
+@media (max-width: 768px) {
+  .footer-full-bg {
+    padding: 40px 0;
+  }
+  
+  .footer-container-inner {
+    gap: 25px;
+    padding: 0 20px;
+  }
+
+  .footer-logo-img {
+    height: 35px;
+  }
+
+  .footer-info-line, 
+  .footer-copyright {
+    font-size: 11px;
+    line-height: 1.6;
+    text-align: left; /* 모바일에서도 왼쪽 유지 */
+  }
+}

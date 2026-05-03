@@ -1,0 +1,242 @@
+.strategy-container h2,
+.strategy-container p {
+  text-align: left;
+}
+
+.strategy-header.section-margin {
+  margin-top: 20px;
+  margin-bottom: -10px;
+}
+
+/* [오른쪽 전체 컨테이너] */
+.strategy-container {
+  flex: 1;
+  width: 100%;
+  background-color: #ffffff;
+  border-radius: 16px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  box-sizing: border-box;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* 상단 KPI 전용 스타일 */
+.strategy-card.kpi-card {
+  flex-direction: row !important;
+  align-items: center;
+  padding: 20px 16px;
+  gap: 25px;
+}
+
+.kpi-icon-wrapper {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.kpi-icon-wrapper img {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+  display: block;
+}
+
+.kpi-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  flex: 1;
+}
+
+.strategy-card.kpi-card .card-top,
+.strategy-card.kpi-card .card-value,
+.strategy-card.kpi-card .card-desc {
+  text-align: left;
+  margin: 0;
+}
+
+.section-margin { margin-top: 40px; }
+.strategy-header h2 { font-size: 24px; font-weight: 700; color: #000; margin: 0 0 8px 0; }
+.strategy-header p { font-size: 14px; color: #888888; margin: 0; }
+
+.strategy-cards-grid,
+.projection-container,  
+.projection-grid {
+  display: grid !important;
+  grid-template-columns: repeat(4, 1fr) !important;
+  gap: 16px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.movie-poster-container .movie-title { text-align: center; }
+
+.strategy-card,
+.projection-card {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100% !important;
+  min-width: 0;
+  border: 1px solid rgba(0, 0, 0, 0.1) !important;
+  box-shadow: none !important;
+  box-sizing: border-box;
+}
+
+.strategy-card span { font-size: 15px; color: #000000; font-weight: bold; }
+.strategy-card .p-label { font-size: 12px; }
+.strategy-card .p-val { font-size: 15px !important; }
+
+.highlight-text { color: #0060F7 !important; font-weight: 600; }
+.card-top, .p-card-top { font-size: 12px; color: #888888; margin-bottom: 4px; }
+.card-value { font-size: 24px; font-weight: 700; color: #333; text-align: center; margin: 8px 0; }
+.card-desc { font-size: 12px; color: #888; text-align: center; }
+
+.p-value-group, .projection-value-group { display: flex; justify-content: space-between; align-items: center; gap: 4px; margin-top: auto; }
+.p-item { text-align: center; flex: 1; }
+.p-label { font-size: 10px; color: #aaa; margin-bottom: 2px; }
+.p-val { font-size: 16px; font-weight: 600;}
+.p-val.floor { color: #f87171; }
+.p-val.median { color: #333; font-weight: 700; }
+.p-val.ceiling { color: #4ade80; }
+
+.mixed-chart-box { background-color: #ffffff; border-radius: 12px; padding: 24px; border: 1px solid rgba(0, 0, 0, 0.1); margin-top: 10px; }
+.chart-title { font-size: 16px; font-weight: 600; color: #000; margin-bottom: 30px; text-align: center; }
+
+.recharts-legend-item-text { font-size: 14px; }
+.recharts-tooltip-label, .recharts-tooltip-item { font-size: 14px; text-align: left; }
+.recharts-legend-item { display: inline-block; margin-right: 18px !important; }
+.recharts-legend-item:last-child { margin-right: none; }
+.recharts-tooltip-wrapper { z-index: 1000 !important; }
+.recharts-cartesian-grid-horizontal line { stroke: rgba(0, 0, 0, 0.2); }
+.recharts-cartesian-axis-tick-value { font-family: inherit; fill: #666 !important; }
+
+.recharts-default-legend {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  gap: 8px 12px !important;
+  padding: 15px 5px !important;
+  width: 100% !important;
+  margin: 0 auto !important;
+}
+
+.recharts-legend-item {
+  display: inline-flex !important;
+  align-items: center !important;
+  white-space: nowrap !important;
+  margin-right: 0 !important;
+  font-size: 11px !important;
+}
+
+.table-wrapper { overflow-x: auto; margin-top: 10px; }
+.comparison-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; color: #333; background-color: #ffffff; }
+.comparison-table th { font-size: 16px; padding: 12px; border-bottom: 2px solid rgba(0, 0, 0, 0.1); color: #000000; text-align: center; border-right: 1px solid rgba(0, 0, 0, 0.05); }
+.comparison-table td { font-size: 14px; padding: 12px; border-bottom: 1px solid rgba(0, 0, 0, 0.05); border-right: 1px solid rgba(0, 0, 0, 0.05); }
+.comparison-table tr:first-child { border-top: 2px solid rgba(0, 0, 0, 0.1); }
+.comparison-table th:last-child, .comparison-table td:last-child { border-right: none; }
+.comparison-table tr:nth-child(even) { background-color: #f9f9f9; }
+.text-right { text-align: right; }
+.series-highlight { color: #f59e0b; font-weight: 600; }
+.empty-state { color: #999; text-align: center; padding: 60px 0; }
+
+.strategy-header-row {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  margin-bottom: 24px !important;
+  width: 100% !important;
+}
+
+.strategy-header-row .strategy-header { margin-bottom: 0 !important; }
+
+.inline-search-box {
+  position: relative;
+  display: flex !important;
+  align-items: center !important;
+  background-color: #ffffff !important;
+  border: 1px solid #e5e7eb !important;
+  border-radius: 50px !important;
+  padding: 8px 20px !important;
+  width: 300px !important;
+  height: 44px !important;
+  box-sizing: border-box !important;
+}
+
+.inline-search-box input { border: none !important; outline: none !important; background: transparent !important; flex: 1 !important; font-size: 15px !important; color: #111 !important; padding: 0 !important; width: 100% !important; }
+.inline-search-box button { background: transparent !important; border: none !important; padding: 0 !important; margin-left: 10px !important; cursor: pointer !important; display: flex !important; align-items: center !important; justify-content: center !important; min-width: 24px !important; }
+.inline-search-box button img { width: 22px !important; height: 22px !important; object-fit: contain !important; transition: transform 0.2s ease !important; filter: invert(0) !important; }
+.inline-search-box button:hover img { transform: scale(1.15) !important; }
+
+.inline-search-dropdown { position: absolute !important; top: 55px !important; right: 0 !important; width: 100% !important; background: #ffffff !important; border: 1px solid #e5e7eb !important; border-radius: 12px !important; list-style: none !important; padding: 8px 0 !important; margin: 0 !important; z-index: 9999 !important; box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important; overflow: hidden !important; }
+.inline-search-dropdown li { padding: 12px 20px !important; color: #333 !important; font-size: 14px !important; cursor: pointer !important; border-bottom: 1px solid #f3f4f6 !important; }
+.inline-search-dropdown li:last-child { border-bottom: none !important; }
+.inline-search-dropdown li:hover { background-color: #f0fdf4 !important; color: #10B981 !important; font-weight: bold !important; }
+
+/* ────────────────────────────────────────────────────────── */
+/* 🌟 사용자 요청 사항 완벽 반영: 연파랑색 알약 모양 뱃지 (VS, X 없음) */
+/* ────────────────────────────────────────────────────────── */
+.compare-movie-badge {
+  background-color: #eaf4fe !important; /* 사진처럼 연한 파란색 배경 */
+  color: #0060F7 !important; /* 쨍한 파란색 글씨 */
+  font-weight: 700 !important;
+  font-size: 15px !important;
+  padding: 8px 20px !important;
+  border-radius: 50px !important; /* 완전 둥근 알약 모양 */
+  display: inline-flex !important;
+  align-items: center !important;
+  white-space: nowrap !important;
+  margin-left: auto !important; /* 무조건 우측 끝으로 밀어버림 */
+}
+
+/* ────────────────────────────────────────────────────────── */
+/* 비교 모드 카드 축소 */
+/* ────────────────────────────────────────────────────────── */
+.strategy-container.compare-active .strategy-card.kpi-card {
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: flex-start !important;
+  gap: 12px !important;
+  padding: 20px 16px !important;
+}
+
+.strategy-container.compare-active .kpi-content { align-items: flex-start !important; }
+.strategy-container.compare-active .projection-card .p-val { font-size: 15px !important; }
+.strategy-container.compare-active .strategy-cards-grid,
+.strategy-container.compare-active .projection-container { grid-template-columns: repeat(2, 1fr) !important; }
+
+
+/* ────────────────────────────────────────────────────────── */
+/* 🌟 반응형 미디어 쿼리 */
+/* ────────────────────────────────────────────────────────── */
+@media (max-width: 1400px) {
+  .strategy-cards-grid, .projection-container { grid-template-columns: repeat(2, 1fr) !important; }
+  .recharts-default-legend { padding-top: 20px !important; }
+}
+
+@media (max-width: 1024px) {
+  .strategy-header-row {
+    flex-direction: column-reverse !important;
+    align-items: flex-start !important;
+    gap: 16px !important;
+  }
+  
+  .inline-search-box {
+    width: 100% !important;
+    max-width: 400px !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .strategy-cards-grid, .projection-container { grid-template-columns: 1fr !important; }
+}
